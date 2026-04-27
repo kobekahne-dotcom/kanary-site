@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kanary Naturals — Hand-formulated by a certified herbalist · Pacific Northwest</title>
+<meta name="description" content="Handmade, plant-forward, zero-toxin skincare. Formulated by a certified herbalist in the Pacific Northwest, after seventeen years of watching the gold seal fail." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Inter:wght@300;400;500;600;700&display=swap">
+
+<style>
+  :root{
+    --paper:#ffffff;
+    --cream:#f8f4ec;
+    --ink:#1f2421;
+    --sage:#9cae91;
+    --forest:#3e5641;
+    --gold:#b8945f;
+    --stone:#ddd7cb;
+    --ash:#6b6f6a;
+
+    --serif:'Lora', Georgia, serif;
+    --sans:'Inter', system-ui, sans-serif;
+
+    --shell:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--cream);
+    font-size:17px;
+    line-height:1.55;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:var(--shell);padding:0 32px;margin:0 auto}
+
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-0.005em;line-height:1.15;color:var(--ink)}
+  h1{font-size:clamp(48px,7vw,92px);font-weight:500}
+  h2{font-size:clamp(32px,4vw,52px)}
+  h3{font-size:24px}
+  .eyebrow{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+
+  /* Preview banner */
+  .preview-banner{
+    background:var(--gold);color:#fff;
+    text-align:center;font-size:13px;letter-spacing:.04em;
+    padding:8px 16px;
+  }
+
+  /* Announce */
+  .announce{
+    background:var(--forest);color:var(--paper);
+    text-align:center;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+    padding:11px 16px;
+  }
+
+  /* Nav */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(248,244,236,.92);
+    backdrop-filter:saturate(160%) blur(10px);
+    border-bottom:1px solid var(--stone);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+  .brand{font-family:var(--serif);font-style:italic;font-size:24px;font-weight:600;letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+  .nav-links{display:flex;gap:30px;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  .nav-links a{color:var(--ink);opacity:.78;transition:opacity .15s}
+  .nav-links a:hover{opacity:1}
+  .nav-utility{display:flex;gap:18px;font-size:13px;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+  .nav-utility a{opacity:.7}
+  .nav-utility a:hover{opacity:1}
+  @media (max-width:880px){ .nav-links{display:none} }
+
+  /* Hero */
+  .hero{
+    padding:96px 0 84px;
+    text-align:left;
+    background:var(--cream);
+    border-bottom:1px solid var(--stone);
+  }
+  .hero .eyebrow{margin-bottom:18px;display:inline-block;color:var(--forest)}
+  .hero h1{max-width:14ch;margin-bottom:24px}
+  .hero .lede{
+    max-width:46ch;font-size:19px;color:var(--ash);
+    margin-bottom:36px;
+  }
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;font-size:14px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;
+    border-radius:3px;cursor:pointer;border:1px solid transparent;
+    transition:transform .15s,background .15s,color .15s,border-color .15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--forest);color:var(--paper)}
+  .btn-primary:hover{background:#324638}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+
+  /* Generic section */
+  section{padding:96px 0}
+  .section-head{margin-bottom:56px;max-width:680px}
+  .section-head .eyebrow{margin-bottom:14px;display:inline-block}
+  .section-head h2{margin-bottom:14px}
+  .section-head p{color:var(--ash);font-size:18px;max-width:54ch}
+
+  /* Collections grid */
+  .collections{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .col-card{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--stone);
+    border-radius:4px;
+    padding:0;
+    overflow:hidden;
+    transition:border-color .25s,transform .25s;
+    aspect-ratio: 4 / 5;
+    display:flex;flex-direction:column;justify-content:flex-end;
+  }
+  .col-card:hover{border-color:var(--sage);transform:translateY(-2px)}
+  .col-thumb{
+    position:absolute;inset:0;
+    background:linear-gradient(170deg,var(--stone),var(--cream));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;color:var(--ash);font-size:14px;
+  }
+  .col-meta{
+    position:relative;z-index:1;
+    padding:24px;
+    background:linear-gradient(0deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.7) 70%,rgba(255,255,255,0) 100%);
+  }
+  .col-meta h3{font-size:22px;margin-bottom:4px}
+  .col-meta .count{font-size:13px;color:var(--ash);letter-spacing:.04em}
+  .col-card.pro{
+    background:var(--forest);color:var(--paper);
+  }
+  .col-card.pro .col-thumb{
+    background:linear-gradient(170deg,#3e5641,#2a3c2d);
+    color:rgba(255,255,255,.4);
+  }
+  .col-card.pro .col-meta{
+    background:linear-gradient(0deg,rgba(62,86,65,.96) 0%,rgba(62,86,65,.6) 70%,transparent 100%);
+  }
+  .col-card.pro .col-meta h3{color:var(--paper)}
+  .col-card.pro .col-meta .count{color:rgba(255,255,255,.65)}
+  .col-card.pro .pro-pill{
+    display:inline-block;
+    font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--gold);color:#fff;
+    padding:4px 10px;border-radius:2px;
+    margin-bottom:10px;
+  }
+  @media (max-width:900px){ .collections{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .collections{grid-template-columns:1fr} }
+
+  /* Origin teaser */
+  .origin{
+    background:var(--paper);
+    border-top:1px solid var(--stone);
+    border-bottom:1px solid var(--stone);
+  }
+  .origin-grid{
+    display:grid;
+    grid-template-columns:5fr 6fr;
+    gap:64px;
+    align-items:center;
+  }
+  .origin-portrait{
+    aspect-ratio: 4 / 5;
+    background:linear-gradient(170deg,var(--stone),var(--cream));
+    border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;color:var(--ash);font-size:14px;
+  }
+  .origin-copy h2{margin-bottom:24px}
+  .origin-copy .pull{
+    font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.45;
+    color:var(--forest);
+    border-left:2px solid var(--gold);padding:6px 0 6px 22px;
+    margin:28px 0;
+  }
+  .origin-copy p{color:var(--ash);max-width:52ch;font-size:17px}
+  .origin-copy a{color:var(--forest);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:14px;border-bottom:1px solid var(--forest);padding-bottom:2px}
+  @media (max-width:880px){ .origin-grid{grid-template-columns:1fr;gap:36px} }
+
+  /* Ingredients scroller */
+  .ingredients{
+    background:var(--cream);
+  }
+  .ing-scroller{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(180px,1fr));
+    gap:14px;
+    overflow-x:auto;
+    padding-bottom:8px;
+  }
+  .ing-card{
+    background:var(--paper);
+    border:1px solid var(--stone);
+    border-radius:4px;
+    padding:24px 20px;
+    text-align:left;
+    transition:border-color .2s;
+  }
+  .ing-card:hover{border-color:var(--sage)}
+  .ing-card .ing-mark{
+    width:54px;height:54px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sage),var(--forest));
+    margin-bottom:18px;
+  }
+  .ing-card h4{font-family:var(--serif);font-size:20px;margin-bottom:6px;font-weight:500}
+  .ing-card p{font-size:13px;color:var(--ash);line-height:1.5}
+  @media (max-width:900px){ .ing-scroller{grid-template-columns:repeat(3,minmax(180px,1fr))} }
+
+  /* Pro Society band */
+  .pro-band{
+    background:var(--forest);color:var(--paper);
+    padding:96px 0;
+    border-top:1px solid var(--forest);
+    border-bottom:1px solid var(--forest);
+  }
+  .pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .pro-band .eyebrow{color:var(--gold)}
+  .pro-band h2{color:var(--paper);margin:14px 0 24px}
+  .pro-band p{color:rgba(255,255,255,.78);font-size:18px;max-width:48ch;margin-bottom:30px}
+  .pro-band .btn-primary{background:var(--paper);color:var(--forest)}
+  .pro-band .btn-primary:hover{background:var(--cream)}
+  @media (max-width:880px){ .pro-grid{grid-template-columns:1fr;gap:32px} }
+
+  /* Journal */
+  .journal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .j-card{
+    background:var(--paper);border:1px solid var(--stone);border-radius:4px;
+    padding:0;overflow:hidden;
+    transition:border-color .2s;
+  }
+  .j-card:hover{border-color:var(--sage)}
+  .j-thumb{
+    aspect-ratio:16 / 10;
+    background:linear-gradient(170deg,var(--stone),var(--cream));
+  }
+  .j-meta{padding:24px}
+  .j-meta .eyebrow{display:block;margin-bottom:8px}
+  .j-meta h3{font-size:20px;margin-bottom:10px}
+  .j-meta p{font-size:14px;color:var(--ash)}
+  @media (max-width:900px){ .journal-grid{grid-template-columns:1fr} }
+
+  /* Email */
+  .email{
+    background:var(--paper);
+    border-top:1px solid var(--stone);
+  }
+  .email-inner{max-width:640px;margin:0 auto;text-align:center}
+  .email h2{margin-bottom:18px}
+  .email .promise{color:var(--ash);font-size:18px;margin-bottom:32px;font-style:italic;font-family:var(--serif)}
+  .email-form{display:flex;gap:10px;max-width:480px;margin:0 auto}
+  .email-form input{
+    flex:1;background:transparent;border:none;border-bottom:1px solid var(--ink);
+    padding:14px 4px;font-size:16px;font-family:var(--sans);color:var(--ink);outline:none;
+  }
+  .email-form input::placeholder{color:var(--ash)}
+  .email .fine{font-size:12px;color:var(--ash);margin-top:18px;letter-spacing:.04em}
+
+  /* Footer */
+  footer{background:var(--cream);border-top:1px solid var(--stone);padding:64px 0 40px}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+  .foot-grid h4{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);margin-bottom:18px}
+  .foot-grid ul{list-style:none}
+  .foot-grid li{margin-bottom:10px}
+  .foot-grid a{color:var(--ink);font-size:14px;opacity:.8}
+  .foot-grid a:hover{opacity:1}
+  .foot-brand .brand{font-size:32px;margin-bottom:14px;display:block}
+  .foot-brand p{font-size:14px;color:var(--ash);max-width:36ch}
+  .foot-bottom{padding-top:28px;border-top:1px solid var(--stone);display:flex;justify-content:space-between;font-size:12px;color:var(--ash);letter-spacing:.04em}
+  @media (max-width:880px){ .foot-grid{grid-template-columns:1fr 1fr} .foot-bottom{flex-direction:column;gap:8px} }
+</style>
+</head>
+
+<body>
+
+<div class="preview-banner">DESIGN PREVIEW · not the live store · live storefront → kanarynaturals.com</div>
+
+<div class="announce">FREE SHIPPING ON ORDERS $75+ · BATCH-SHIPPED ONCE A WEEK</div>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">Kanary Naturals</a>
+    <div class="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#why">Why Kanary</a>
+      <a href="#journal">Journal</a>
+      <a href="#pro">Pro Society</a>
+    </div>
+    <div class="nav-utility">
+      <a href="#">Account</a>
+      <a href="#">Cart (0)</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="container">
+    <span class="eyebrow">Hand-formulated · Certified herbalist · Pacific Northwest</span>
+    <h1>Skincare for the canaries.</h1>
+    <p class="lede">Plant-forward, zero-toxin formulations made in small batches by a licensed beauty pro who walked away from what the gold seal said was safe — and rebuilt clean.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn btn-primary">Shop the line →</a>
+      <a href="#why" class="btn btn-ghost">Why Kanary exists</a>
+    </div>
+  </div>
+</header>
+
+<section id="shop">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The Line</span>
+      <h2>Six collections. One herbalist.</h2>
+      <p>From everyday ritual to professional-grade. Every formula hand-mixed in the Pacific Northwest.</p>
+    </div>
+    <div class="collections">
+      <a href="#" class="col-card">
+        <div class="col-thumb">cleansers + toners</div>
+        <div class="col-meta"><h3>Cleansers + Toners</h3><div class="count">8 products</div></div>
+      </a>
+      <a href="#" class="col-card">
+        <div class="col-thumb">serums + creams</div>
+        <div class="col-meta"><h3>Serums + Creams</h3><div class="count">12 products</div></div>
+      </a>
+      <a href="#" class="col-card">
+        <div class="col-thumb">masks + scrubs</div>
+        <div class="col-meta"><h3>Masks + Scrubs</h3><div class="count">6 products</div></div>
+      </a>
+      <a href="#" class="col-card">
+        <div class="col-thumb">body</div>
+        <div class="col-meta"><h3>Body</h3><div class="count">9 products</div></div>
+      </a>
+      <a href="#" class="col-card">
+        <div class="col-thumb">tools</div>
+        <div class="col-meta"><h3>Tools</h3><div class="count">4 products</div></div>
+      </a>
+      <a href="#pro" class="col-card pro">
+        <div class="col-thumb">pro society</div>
+        <div class="col-meta">
+          <span class="pro-pill">For pros</span>
+          <h3>Pro Society</h3>
+          <div class="count">Wholesale · pro sizes</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="origin">
+  <div class="container">
+    <div class="origin-grid">
+      <div class="origin-portrait">portrait of melisa, hands at work</div>
+      <div class="origin-copy">
+        <span class="eyebrow">The canary</span>
+        <h2>The seal that was supposed to protect us.</h2>
+        <p>Seventeen years a licensed beauty professional. Then a product poisoned her — not a backroom dupe. A licensed-professional formula, sold through trade channels, carrying the gold seal we're told to trust.</p>
+        <p class="pull">Her body knew before the system did. That's what a canary does.</p>
+        <p>She left the industry, moved to the Pacific Northwest, and went back to what she'd always known underneath the licenses and the labels: plants. <a href="#">Read the full story →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ingredients" class="ingredients">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">The Plants</span>
+      <h2>Shop by what's in it.</h2>
+      <p>Every product names what's in it, and what isn't. Click any plant for its role in the line.</p>
+    </div>
+    <div class="ing-scroller">
+      <a href="#" class="ing-card">
+        <div class="ing-mark"></div>
+        <h4>Calendula</h4>
+        <p>The skin-soother. Anti-inflammatory, healing, gentle enough for most reactive skin.</p>
+      </a>
+      <a href="#" class="ing-card">
+        <div class="ing-mark"></div>
+        <h4>Rose</h4>
+        <p>Hydrating, balancing, lightly astringent. The classic for tone and glow.</p>
+      </a>
+      <a href="#" class="ing-card">
+        <div class="ing-mark"></div>
+        <h4>Yarrow</h4>
+        <p>The wound-healer. Used for redness, broken capillaries, and barrier repair.</p>
+      </a>
+      <a href="#" class="ing-card">
+        <div class="ing-mark"></div>
+        <h4>Chamomile</h4>
+        <p>Calming and anti-inflammatory. Pairs well with sensitive routines.</p>
+      </a>
+      <a href="#" class="ing-card">
+        <div class="ing-mark"></div>
+        <h4>Lavender</h4>
+        <p>Balancing for combination skin; antimicrobial without harsh sting.</p>
+      </a>
+      <a href="#" class="ing-card">
+        <div class="ing-mark"></div>
+        <h4>Goldenseal</h4>
+        <p>Antibacterial astringent, used sparingly for acne-prone routines.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="pro" class="pro-band">
+  <div class="container">
+    <div class="pro-grid">
+      <div>
+        <span class="eyebrow">Pro Society</span>
+        <h2>You're licensed. So is the founder.</h2>
+        <p>Kanary Pro is the line Melisa rebuilt for the chair you sit in — same trade-channel access, opposite formulation philosophy. Wholesale pricing, pro sizes, and professional-grade kits for licensed estheticians and cosmetologists.</p>
+        <a href="#" class="btn btn-primary">Apply for Pro Society →</a>
+      </div>
+      <div>
+        <div class="origin-portrait" style="aspect-ratio: 5 / 4">pro kit / treatment-room shot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Field Notes</span>
+      <h2>From the workshop.</h2>
+      <p>Formulation notes, ingredient deep-dives, and the occasional essay from the founder.</p>
+    </div>
+    <div class="journal-grid">
+      <a href="#" class="j-card">
+        <div class="j-thumb"></div>
+        <div class="j-meta">
+          <span class="eyebrow">Ingredient</span>
+          <h3>Why we left out [X]</h3>
+          <p>The seven ingredients you'll never find in a Kanary formula, and the science on why.</p>
+        </div>
+      </a>
+      <a href="#" class="j-card">
+        <div class="j-thumb"></div>
+        <div class="j-meta">
+          <span class="eyebrow">Founder</span>
+          <h3>Seventeen years in the chair</h3>
+          <p>Melisa on what licensure taught her, and what it didn't.</p>
+        </div>
+      </a>
+      <a href="#" class="j-card">
+        <div class="j-thumb"></div>
+        <div class="j-meta">
+          <span class="eyebrow">Process</span>
+          <h3>How we batch.</h3>
+          <p>Why every order ships once a week, and what that buys you.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="email">
+  <div class="container email-inner">
+    <span class="eyebrow">Field Notes Newsletter</span>
+    <h2>About once a month.</h2>
+    <p class="promise">No coupons. No urgency tricks. Field notes from the workshop, restock alerts, and the occasional founder essay.</p>
+    <form class="email-form" onsubmit="event.preventDefault();alert('Design preview — newsletter not wired yet.')">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+    <div class="fine">We don't share, sell, or trade. One unsubscribe link, every email.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="brand">Kanary Naturals</span>
+        <p>Hand-formulated, plant-forward skincare. Made by a certified herbalist in the Pacific Northwest.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Cleansers + Toners</a></li>
+          <li><a href="#">Serums + Creams</a></li>
+          <li><a href="#">Masks + Scrubs</a></li>
+          <li><a href="#">Body</a></li>
+          <li><a href="#">Tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Brand</h4>
+        <ul>
+          <li><a href="#">Why Kanary</a></li>
+          <li><a href="#">Ingredients</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Pro Society</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© <span id="yr"></span> Kanary Naturals. Plants do the work.</div>
+      <div>Pacific Northwest, USA</div>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
